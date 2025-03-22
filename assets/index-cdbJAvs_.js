@@ -1081,6 +1081,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
   @media (max-width: 992px) {
     width: 100%;
     top: -2em;
+    padding-top: 0;
 
   }
 `,oR=I(Lt.div)`
