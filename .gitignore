@@ -27,3 +27,14 @@ dist-ssr
 fuentes/
 .playwright-mcp/
 video/
+
+# Herramientas locales (Claude Code, skills)
+.claude/
+skills-lock.json
+
+# Entregables y documentos pesados (PDF, copias)
+*.pdf
+
+# Variables de entorno
+.env
+.env.*
