@@ -1,282 +1,297 @@
 import React from 'react';
 import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaWhatsapp,
+  FaPhone,
+  FaFilePdf,
+  FaEnvelope,
+  FaClock,
+  FaArrowUp,
+} from 'react-icons/fa6';
 import logoB from '../assets/logos/svgs/Bwhite.svg';
 import logoT from '../assets/logos/svgs/Twhite.svg';
 
-const FooterSection = styled.footer`
-  background-color: var(--color-primary);
-  color: var(--color-light);
-  padding: 4rem 5% 2rem;
+import company from '../data/company';
+
+const SOCIAL_ICONS = { instagram: FaInstagram, facebook: FaFacebookF };
+const SOCIAL = [
+  ...company.social.map(({ label, network, href }) => ({ label, href, icon: SOCIAL_ICONS[network] })),
+  { label: 'WhatsApp', href: `https://wa.me/${company.whatsapp}`, icon: FaWhatsapp },
+];
+
+const SERVICE_KEYS = ['pumpingSystems', 'treatmentPlants', 'poolEquipment', 'waterHeaters', 'irrigationSystems'];
+
+const Wrap = styled.footer`
+  position: relative;
+  padding: var(--section-y) 0 var(--space-6);
+  color: var(--text-on-inverse-muted);
+  background: var(--blue-950);
+  overflow: hidden;
 `;
 
-const Container = styled.div`
-  max-width: 1200px;
+const Inner = styled.div`
+  position: relative;
+  max-width: var(--container);
   margin: 0 auto;
+  padding: 0 var(--gutter);
 `;
 
-const FooterContent = styled.div`
+const Grid = styled.div`
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2rem;
-  
-  @media (max-width: 992px) {
-    grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: var(--space-7);
+
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr 1fr;
   }
-  
-  @media (max-width: 576px) {
+
+  @media (max-width: 560px) {
     grid-template-columns: 1fr;
   }
 `;
 
-const FooterColumn = styled(motion.div)``;
+const Brand = styled.div`
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
 
-const FooterLogo = styled.div`
-  margin-bottom: 1.5rem;
+  p {
+    max-width: 22rem;
+    line-height: var(--leading-body);
+  }
+`;
+
+const Logo = styled.a`
   display: flex;
   align-items: center;
-  
+  gap: var(--space-3);
+
   .logo-b {
-    width: 60px;
-    height: auto;
-    margin-right: 15px;
-    transition: transform 0.3s ease;
+    height: 48px;
+    width: auto;
   }
-  
+
   .logo-t {
-    width: 180px;
-    height: auto;
-    transition: transform 0.3s ease;
-    margin-top: 5px;
-  }
-  
-  &:hover {
-    .logo-b {
-      transform: rotate(5deg);
-    }
-    
-    .logo-t {
-      transform: translateX(5px);
-    }
+    height: 38px;
+    width: auto;
   }
 `;
 
-const FooterText = styled.p`
-  color: rgba(255, 255, 255, 0.7);
-  margin-bottom: 1.5rem;
-  line-height: 1.7;
-`;
-
-const SocialIcons = styled.div`
+const Social = styled.ul`
   display: flex;
-  gap: 1rem;
-`;
-
-const SocialIconLink = styled.a`
-  color: var(--color-light);
-  background-color: rgba(255, 255, 255, 0.1);
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  transition: all var(--transition-fast);
-  
-  &:hover {
-    background-color: var(--color-accent);
-    transform: translateY(-3px);
-  }
-`;
-
-const FooterTitle = styled.h3`
-  font-size: 1.3rem;
-  margin-bottom: 1.5rem;
-  color: var(--color-light);
-  position: relative;
-  padding-bottom: 10px;
-  
-  &:after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 50px;
-    height: 2px;
-    background-color: var(--color-accent);
-  }
-`;
-
-const FooterLinks = styled.ul`
+  gap: var(--space-2);
   list-style: none;
 `;
 
-const FooterLink = styled.li`
-  margin-bottom: 0.8rem;
-  
-  a {
-    color: rgba(255, 255, 255, 0.7);
-    transition: color var(--transition-fast);
-    display: inline-flex;
-    align-items: center;
-    
+const SocialLink = styled.a`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--brand-white);
+  background: rgba(242, 242, 242, 0.08);
+  clip-path: polygon(11px 0, 100% 0, 100% 100%, 0 100%, 0 11px);
+  transition: background-color var(--dur-fast) ease;
+
+  @media (hover: hover) and (pointer: fine) {
     &:hover {
-      color: var(--color-accent);
-    }
-    
-    i {
-      margin-right: 8px;
-      font-size: 0.8rem;
+      background: var(--action);
     }
   }
 `;
 
-const FooterContact = styled.div`
-  margin-bottom: 1rem;
+const ColTitle = styled.h3`
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--brand-white);
+  margin-bottom: var(--space-5);
+`;
+
+const Links = styled.ul`
+  display: grid;
+  gap: var(--space-3);
+  list-style: none;
+
+  a {
+    color: var(--text-on-inverse-muted);
+    background: linear-gradient(var(--brand-orange), var(--brand-orange)) 0 100% / 0% 1px no-repeat;
+    padding-bottom: 2px;
+    transition:
+      color var(--dur-fast) ease,
+      background-size var(--dur-slow) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a:hover {
+      color: var(--brand-white);
+      background-size: 100% 1px;
+    }
+  }
+`;
+
+const ContactList = styled.ul`
+  display: grid;
+  gap: var(--space-4);
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    gap: var(--space-3);
+    align-items: start;
+  }
+
+  svg {
+    margin-top: 0.3em;
+    color: var(--brand-orange);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a:hover {
+      color: var(--brand-white);
+    }
+  }
+`;
+
+const Bottom = styled.div`
   display: flex;
-  align-items: flex-start;
-  
-  i {
-    margin-right: 10px;
-    color: var(--color-accent);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line-inverse);
+  font-size: var(--text-sm);
+
+  nav {
+    display: flex;
+    gap: var(--space-5);
+  }
+
+  nav a {
+    color: var(--text-on-inverse-muted);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    nav a:hover {
+      color: var(--brand-white);
+    }
   }
 `;
 
-const Copyright = styled.div`
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding-top: 2rem;
-  margin-top: 3rem;
-  text-align: center;
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 0.9rem;
-  
-  a {
-    color: var(--color-accent);
-    margin: 0 10px;
-    
-    &:hover {
-      text-decoration: underline;
+const ToTop = styled.a`
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--brand-white);
+  font-weight: 600;
+
+  svg {
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover svg {
+      transform: translateY(-3px);
     }
   }
 `;
 
 const Footer = () => {
   const { t } = useTranslation();
-  
+  const year = new Date().getFullYear();
+
   return (
-    <FooterSection>
-      <Container>
-        <FooterContent>
-          <FooterColumn
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            <FooterLogo>
-              <img src={logoB} alt="BACO Logo" className="logo-b" />
-              <img src={logoT} alt="BACO Ingeniería" className="logo-t" />
-            </FooterLogo>
-            <FooterText>
-              Soluciones de ingeniería especializadas en sistemas de tratamiento de agua, riego, calentadores y equipos para piscina.
-            </FooterText>
-            <SocialIcons>
-              <SocialIconLink href="#" target="_blank" rel="noopener noreferrer">
-                <i className="fab fa-facebook-f"></i>
-              </SocialIconLink>
-              <SocialIconLink href="#" target="_blank" rel="noopener noreferrer">
-                <i className="fab fa-twitter"></i>
-              </SocialIconLink>
-              <SocialIconLink href="#" target="_blank" rel="noopener noreferrer">
-                <i className="fab fa-instagram"></i>
-              </SocialIconLink>
-              <SocialIconLink href="#" target="_blank" rel="noopener noreferrer">
-                <i className="fab fa-linkedin-in"></i>
-              </SocialIconLink>
-            </SocialIcons>
-          </FooterColumn>
-          
-          <FooterColumn
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-          >
-            <FooterTitle>Enlaces Rápidos</FooterTitle>
-            <FooterLinks>
-              <FooterLink>
-                <a href="#home"><i className="fas fa-chevron-right"></i> {t('header.home')}</a>
-              </FooterLink>
-              <FooterLink>
-                <a href="#about"><i className="fas fa-chevron-right"></i> {t('header.aboutUs')}</a>
-              </FooterLink>
-              <FooterLink>
-                <a href="#services"><i className="fas fa-chevron-right"></i> {t('header.services')}</a>
-              </FooterLink>
-              <FooterLink>
-                <a href="#contact"><i className="fas fa-chevron-right"></i> {t('header.contact')}</a>
-              </FooterLink>
-            </FooterLinks>
-          </FooterColumn>
-          
-          <FooterColumn
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <FooterTitle>Servicios</FooterTitle>
-            <FooterLinks>
-              <FooterLink>
-                <a href="#services"><i className="fas fa-chevron-right"></i> {t('services.treatmentPlants.title')}</a>
-              </FooterLink>
-              <FooterLink>
-                <a href="#services"><i className="fas fa-chevron-right"></i> {t('services.irrigationSystems.title')}</a>
-              </FooterLink>
-              <FooterLink>
-                <a href="#services"><i className="fas fa-chevron-right"></i> {t('services.waterHeaters.title')}</a>
-              </FooterLink>
-              <FooterLink>
-                <a href="#services"><i className="fas fa-chevron-right"></i> {t('services.poolEquipment.title')}</a>
-              </FooterLink>
-            </FooterLinks>
-          </FooterColumn>
-          
-          <FooterColumn
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-          >
-            <FooterTitle>Contacto</FooterTitle>
-            <FooterContact>
-              <i className="fas fa-map-marker-alt"></i>
-              <span>Av. Principal #123, Ciudad de México, México</span>
-            </FooterContact>
-            <FooterContact>
-              <i className="fas fa-phone-alt"></i>
-              <span>+52 (55) 1234-5678</span>
-            </FooterContact>
-            <FooterContact>
-              <i className="fas fa-envelope"></i>
-              <span>info@bacoingenieria.com</span>
-            </FooterContact>
-            <FooterContact>
-              <i className="fas fa-clock"></i>
-              <span>Lun-Vie: 9:00 AM - 6:00 PM</span>
-            </FooterContact>
-          </FooterColumn>
-        </FooterContent>
-        
-        <Copyright>
-          {t('footer.rights')}
-          <a href="#">{t('footer.privacy')}</a>
-          <a href="#">{t('footer.terms')}</a>
-        </Copyright>
-      </Container>
-    </FooterSection>
+    <Wrap>
+      <Inner>
+        <Grid>
+          <Brand>
+            <Logo href="#home" aria-label="BACO Ingeniería, inicio">
+              <img src={logoB} alt="" className="logo-b" width="52" height="48" />
+              <img src={logoT} alt="" className="logo-t" width="136" height="38" />
+            </Logo>
+            <p>{t('footer.tagline')}</p>
+            <Social>
+              {SOCIAL.map(({ label, href, icon }) => (
+                <li key={label}>
+                  <SocialLink href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
+                    {React.createElement(icon, { 'aria-hidden': true })}
+                  </SocialLink>
+                </li>
+              ))}
+            </Social>
+          </Brand>
+
+          <div>
+            <ColTitle>{t('footer.quickLinks')}</ColTitle>
+            <Links>
+              <li><a href="#home">{t('header.home')}</a></li>
+              <li><a href="#about">{t('header.aboutUs')}</a></li>
+              <li><a href="#services">{t('header.services')}</a></li>
+              <li><a href="#process">{t('header.process')}</a></li>
+              <li><a href="#faq">{t('header.faq')}</a></li>
+              <li><a href="#contact">{t('header.contact')}</a></li>
+            </Links>
+          </div>
+
+          <div>
+            <ColTitle>{t('header.services')}</ColTitle>
+            <Links>
+              {SERVICE_KEYS.map((key) => (
+                <li key={key}>
+                  <a href="#services">{t(`services.${key}.title`)}</a>
+                </li>
+              ))}
+            </Links>
+          </div>
+
+          <div>
+            <ColTitle>{t('header.contact')}</ColTitle>
+            <ContactList>
+              <li>
+                <FaPhone aria-hidden="true" />
+                <a href={company.phoneHref}>{company.phoneDisplay}</a>
+              </li>
+              <li>
+                <FaEnvelope aria-hidden="true" />
+                <a href={`mailto:${company.email}`}>{company.email}</a>
+              </li>
+              <li>
+                <FaFilePdf aria-hidden="true" />
+                <a href="/files/catalogo-baco-ingenieria.pdf" download>{t('footer.catalog')}</a>
+              </li>
+              <li>
+                <FaClock aria-hidden="true" />
+                <span>{t('footer.hours')}</span>
+              </li>
+            </ContactList>
+          </div>
+        </Grid>
+
+        <Bottom>
+          <span>{t('footer.rights', { year })}</span>
+          <nav aria-label={t('footer.legal')}>
+            <a href="#">{t('footer.privacy')}</a>
+            <a href="#">{t('footer.terms')}</a>
+          </nav>
+          <ToTop href="#home">
+            {t('footer.toTop')}
+            <FaArrowUp aria-hidden="true" />
+          </ToTop>
+        </Bottom>
+      </Inner>
+    </Wrap>
   );
 };
 
-export default Footer; 
+export default Footer;

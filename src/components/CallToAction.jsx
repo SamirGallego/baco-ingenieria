@@ -1,147 +1,142 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
-import { FaFileDownload } from 'react-icons/fa';
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import { FaArrowDown } from 'react-icons/fa6';
+import Button from './ui/Button';
 
-const CTASection = styled.section`
-  padding: 100px 5%;
-  background: var(--color-light);
-  position: relative;
-  overflow: hidden;
+const EASE_OUT = [0.23, 1, 0.32, 1];
+
+const Section = styled.section`
+  padding: var(--section-y) 0;
+  background: var(--brand-white);
 `;
 
-const Container = styled.div`
-  max-width: 1000px;
+const Inner = styled.div`
+  max-width: var(--container);
   margin: 0 auto;
+  padding: 0 var(--gutter);
+`;
+
+/* Banda azul con el corte a 45° del logo en dos esquinas */
+const Band = styled(motion.div)`
   position: relative;
-  z-index: 1;
-`;
-
-const FloatingCard = styled(motion.div)`
-  background: white;
-  border-radius: 15px;
-  padding: 3rem;
-  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  
-  &:before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 5px;
-    background: var(--color-accent);
-  }
-`;
-
-const CTATitle = styled(motion.h2)`
-  font-size: 2.5rem;
-  color: var(--color-primary);
-  margin-bottom: 1.5rem;
-  
-  @media (max-width: 768px) {
-    font-size: 2rem;
-  }
-`;
-
-const CTADescription = styled(motion.p)`
-  font-size: 1.2rem;
-  color: var(--color-text);
-  margin-bottom: 2.5rem;
-  max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
-`;
-
-const CTAButton = styled(motion.a)`
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  background-color: var(--color-accent);
-  color: var(--color-light);
-  padding: 1rem 2.5rem;
-  border-radius: 30px;
-  font-size: 1.1rem;
-  font-weight: 600;
-  transition: all var(--transition-medium);
-  box-shadow: 0 8px 25px rgba(242, 76, 61, 0.3);
-  
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 30px rgba(242, 76, 61, 0.5);
-  }
-  
-  svg {
-    font-size: 1.3rem;
+  gap: var(--space-7);
+  padding: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+  overflow: hidden;
+  color: var(--brand-white);
+  background: linear-gradient(120deg, var(--brand-blue) 0%, var(--blue-700) 100%);
+  clip-path: polygon(48px 0, 100% 0, 100% calc(100% - 48px), calc(100% - 48px) 100%, 0 100%, 0 48px);
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    clip-path: polygon(28px 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%, 0 28px);
   }
 `;
 
-const IconContainer = styled.div`
+/* Forma de la "i" del logo, grande y translúcida, que se desplaza con el scroll */
+const Mark = styled(motion.span)`
   position: absolute;
-  right: -20px;
-  bottom: -20px;
-  opacity: 0.1;
-  font-size: 12rem;
-  color: var(--color-primary);
-  transform: rotate(-15deg);
+  right: -40px;
+  top: -60px;
+  width: 260px;
+  height: 260px;
+  background: var(--brand-orange);
+  opacity: 0.16;
+  clip-path: polygon(45% 0, 100% 0, 100% 100%, 0 100%, 0 45%);
+  pointer-events: none;
+
+  @media (max-width: 860px) {
+    width: 160px;
+    height: 160px;
+  }
+`;
+
+const Copy = styled.div`
+  position: relative;
+`;
+
+const Title = styled.h2`
+  font-size: var(--text-3xl);
+  margin-bottom: var(--space-4);
+`;
+
+const Text = styled.p`
+  max-width: 34rem;
+  font-size: var(--text-md);
+  color: var(--text-on-inverse-muted);
+`;
+
+const Action = styled.div`
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  justify-self: end;
+
+  @media (max-width: 860px) {
+    justify-self: start;
+  }
+`;
+
+const DownloadButton = styled(Button)`
+  min-height: 56px;
+  padding: 0 var(--space-7);
+
+  svg {
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover svg {
+      transform: translateY(3px);
+    }
+  }
+`;
+
+const Meta = styled.span`
+  font-size: var(--text-sm);
+  color: var(--text-on-inverse-muted);
 `;
 
 const CallToAction = () => {
   const { t } = useTranslation();
-  
+  const reduceMotion = useReducedMotion();
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const markY = useTransform(scrollYProgress, [0, 1], reduceMotion ? [0, 0] : [-30, 60]);
+  const markRotate = useTransform(scrollYProgress, [0, 1], reduceMotion ? [0, 0] : [-8, 8]);
+
   return (
-    <CTASection>
-      <Container>
-        <FloatingCard
-          initial={{ opacity: 0, y: 50 }}
+    <Section ref={ref}>
+      <Inner>
+        <Band
+          initial={{ opacity: 0, y: 32 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+          viewport={{ once: true, margin: '0px 0px -15% 0px' }}
+          transition={{ duration: 0.8, ease: EASE_OUT }}
         >
-          <IconContainer>
-            <FaFileDownload />
-          </IconContainer>
-          
-          <CTATitle
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            {t('callToAction.title', 'Descarga nuestro catálogo')}
-          </CTATitle>
-          
-          <CTADescription
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-          >
-            {t('callToAction.description', 'Conoce todos nuestros productos y servicios de ingeniería en un solo documento. Descarga ahora nuestro catálogo completo.')}
-          </CTADescription>
-          
-          <CTAButton
-            href="/files/catalogo-baco-ingenieria.pdf"
-            download
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <FaFileDownload />
-            {t('callToAction.button', 'Descargar Catálogo')}
-          </CTAButton>
-        </FloatingCard>
-      </Container>
-    </CTASection>
+          <Mark style={{ y: markY, rotate: markRotate }} aria-hidden="true" />
+          <Copy>
+            <Title>{t('callToAction.title')}</Title>
+            <Text>{t('callToAction.description')}</Text>
+          </Copy>
+          <Action>
+            <DownloadButton href="/files/catalogo-baco-ingenieria.pdf" download>
+              <FaArrowDown aria-hidden="true" />
+              {t('callToAction.button')}
+            </DownloadButton>
+            <Meta>{t('callToAction.meta')}</Meta>
+          </Action>
+        </Band>
+      </Inner>
+    </Section>
   );
 };
 
-export default CallToAction; 
+export default CallToAction;

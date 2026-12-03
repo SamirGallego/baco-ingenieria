@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Material de referencia (catálogo original, maquetas de inspiración)
+fuentes/
+.playwright-mcp/
+video/

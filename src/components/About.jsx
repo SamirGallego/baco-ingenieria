@@ -1,537 +1,312 @@
-import React, { useState, useEffect } from 'react';
-import styled, { keyframes } from 'styled-components';
+import React, { useEffect, useRef, useState } from 'react';
+import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faClock, faBuilding, faUsers, faThumbsUp } from '@fortawesome/free-solid-svg-icons';
-import logoB from '../assets/logos/svgs/Bblue.svg';
-import logoT from '../assets/logos/svgs/Tblue.svg';
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useInView,
+  useReducedMotion,
+  animate,
+} from 'framer-motion';
+import { FaCalendarCheck, FaBoxesStacked, FaUserGear, FaBuilding } from 'react-icons/fa6';
 
-const AboutSection = styled.section`
-  padding: 20px 5% 150px;
-  background-color: var(--color-light);
+const EASE_OUT = [0.23, 1, 0.32, 1];
+
+const Section = styled.section`
   position: relative;
-  margin-top: -1px;
-  box-shadow: 0 -5px 30px rgba(0,0,0,0.03);
-  overflow: hidden;
+  padding: var(--section-y) 0;
+  background: var(--brand-white);
 `;
 
-const AboutContainer = styled.div`
-  max-width: 100%;
+const Inner = styled.div`
+  max-width: var(--container);
   margin: 0 auto;
-  position: relative;
-  
-  @media (max-width: 992px) {
-    padding-bottom: 40px;
-  }
+  padding: 0 var(--gutter);
 `;
 
-const FloatingCard = styled(motion.div)`
-  background: white;
-  border-radius: 16px;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.07);
-  overflow: hidden;
-  position: relative;
-  z-index: ${props => props.zIndex || 1};
-  
-
-  }
+const Heading = styled(motion.h2)`
+  font-size: var(--text-md);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--brand-orange);
+  margin-bottom: var(--space-5);
 `;
 
-const AboutCard = styled(FloatingCard)`
-  width: 90%;
-  padding: 3.5rem;
-  margin-bottom: 80px;
-  z-index: 1;
-  
-  @media (max-width: 1200px) {
-    padding: 2.5rem;
-    width: 80%;
-  }
-  
-  @media (max-width: 576px) {
-    padding: 2rem;
-    margin-bottom: 60px;
-    width: 100%;
-  }
-`;
+/* ---------- Declaración principal: se ilumina con el scroll ---------- */
+const Statement = styled.p`
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.1rem + 2.9vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--brand-blue);
+  margin-bottom: var(--space-9);
 
-const MissionCard = styled(FloatingCard)`
-  width: 65%;
-  padding: 0;
-  position: relative;
-  margin-left: auto;
-  margin-right: 0;
-  margin-bottom:0;
-  z-index: 2;
-  top: -7em;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-  
-  @media (max-width: 1200px) {
-    width: 70%;
-    margin-left: auto;
-    margin-right: 0;
-  }
-  
-  @media (max-width: 992px) {
-    width: 70%;
-    top: -5em;
-    margin-bottom: 50px;
-  }
-  
-  @media (max-width: 576px) {
-    width: 100%;
-    top: -25px;
-    margin-bottom: 40px;
-  }
-`;
-
-const StatsCard = styled(FloatingCard)`
-  width: 90%;
-  position: relative;
-  margin: auto;
-  z-index: 1;
-  margin-top: 0;
-  top: -4em;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-  margin-bottom: -4em;
-  text-align: center;
-  
-  @media (max-width: 992px) {
-    width: 100%;
-    top: -2em;
-
-  }
-`;
-
-const LogoContainer = styled(motion.div)`
-  display: flex;
-  align-items: center;
-  margin-bottom: 3rem;
-  position: relative;
-  
-  &:after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: -15px;
-    width: 100px;
-    height: 4px;
-    background-color: var(--color-accent);
-  }
-  
-  .logo-b {
-    height: 80px;
-    margin-right: 30px;
-  }
-  
-  .logo-t {
-    height: 65px;
-  }
-  
-  @media (max-width: 576px) {
-    .logo-b {
-      height: 65px;
-    }
-    
-    .logo-t {
-      height: 50px;
-    }
-  }
-`;
-
-const AboutDescription = styled(motion.p)`
-  font-size: 1.2rem;
-  margin-bottom: 0;
-  color: var(--color-dark);
-  line-height: 1.8;
-  text-align: justify;
-  hyphens: auto;
-`;
-
-const MissionTitle = styled.h3`
-  color: white;
-  font-size: 1.8rem;
-  margin-bottom: 1.5rem;
-  position: relative;
-  display: inline-block;
-  
-  &::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: -8px;
-    width: 60px;
-    height: 3px;
-    background-color: var(--color-accent);
-  }
-  
-  @media (max-width: 576px) {
-    font-size: 1.5rem;
-  }
-`;
-
-const MissionText = styled.p`
-  color: white;
-  font-size: 1.1rem;
-  line-height: 1.8;
-  opacity: 0.95;
-  text-align: justify;
-  hyphens: auto;
-  margin-bottom: 0;
-  
-  @media (max-width: 576px) {
-    font-size: 1rem;
-  }
-`;
-
-const MissionContent = styled.div`
-  background-color: var(--color-primary);
-  padding: 2.5rem;
-  border-radius: 12px;
-  position: relative;
-  overflow: hidden;
-
-  
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 150px;
-    height: 150px;
-    background-color: var(--color-accent);
-    opacity: 0.1;
-    border-radius: 50%;
-    transform: translate(50%, -50%);
-  }
-  
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100px;
-    height: 100px;
-    background-color: var(--color-accent);
-    opacity: 0.1;
-    border-radius: 50%;
-    transform: translate(-30%, 30%);
-  }
-  
   @media (max-width: 768px) {
-    padding: 2rem;
-  }
-  
-  @media (max-width: 576px) {
-    padding: 1.5rem;
+    max-width: none;
+    margin-bottom: var(--space-8);
   }
 `;
 
-const StatsContainer = styled(motion.div)`
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: 3rem 2rem;
-  
-  @media (max-width: 992px) {
-    padding: 2rem;
-  }
-  
-  @media (max-width: 768px) {
-    flex-direction: column;
-    gap: 1.5rem;
-    padding: 1.5rem;
-  }
-`;
-
-// Animación de shimmer
-const shimmer = keyframes`
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-`;
-
-const StatCardStyled = styled(motion.div)`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-  padding: 0.5rem;
-  flex: 1;
-  
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    background: linear-gradient(90deg, 
-      rgba(255, 255, 255, 0) 0%, 
-      rgba(255, 255, 255, 0.8) 50%, 
-      rgba(255, 255, 255, 0) 100%);
-    background-size: 200% 100%;
-    animation: ${shimmer} 1.5s infinite;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-  
-  &.is-loading::before {
-    opacity: 1;
-  }
-  
-  &:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    right: -1rem;
-    top: 50%;
-    transform: translateY(-50%);
-    height: 50px;
-    width: 1px;
-    background-color: #e0e0e0;
-    
-    @media (max-width: 768px) {
-      display: none;
-    }
-  }
-`;
-
-const StatNumber = styled.h2`
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: var(--color-primary);
-  margin-bottom: 0.5rem;
-  display: flex;
-  align-items: center;
-  
-  @media (max-width: 992px) {
-    font-size: 2.2rem;
-  }
-  
-  @media (max-width: 576px) {
-    font-size: 2rem;
-  }
-`;
-
-const StatLabel = styled.p`
-  font-size: 1rem;
-  color: #555;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  font-weight: 500;
-  
-  @media (max-width: 992px) {
-    font-size: 0.9rem;
-  }
-`;
-
-const StatSymbol = styled.span`
-  font-weight: 700;
-  color: var(--color-primary);
-  margin-left: 2px;
-`;
-
-const StatIcon = styled.div`
-  font-size: 1.8rem;
-  color: var(--color-accent);
-  margin-bottom: 1rem;
-  transition: transform 0.3s ease;
-  
-  ${StatCardStyled}:hover & {
-    transform: scale(1.2);
-    color: var(--color-primary);
-  }
-  
-  @media (max-width: 768px) {
-    font-size: 1.6rem;
-  }
-`;
-
-// Componente para animación de conteo
-const Counter = ({ end, duration = 2500 }) => {
-  const [count, setCount] = useState(0);
-  const [isVisible, setIsVisible] = useState(false);
-  const counterRef = React.useRef(null);
-  
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      {
-        threshold: 0.1
-      }
-    );
-    
-    if (counterRef.current) {
-      observer.observe(counterRef.current);
-    }
-    
-    return () => {
-      if (counterRef.current) {
-        observer.disconnect();
-      }
-    };
-  }, []);
-  
-  useEffect(() => {
-    if (!isVisible) return;
-    
-    let startTime;
-    let animationFrame;
-    
-    const easeOutCubic = (t) => {
-      return 1 - Math.pow(1 - t, 3);
-    };
-    
-    const animate = (timestamp) => {
-      if (!startTime) startTime = timestamp;
-      const progress = timestamp - startTime;
-      const progressPercent = Math.min(progress / duration, 1);
-      
-      const easedProgress = easeOutCubic(progressPercent);
-      setCount(Math.floor(easedProgress * end));
-      
-      if (progressPercent < 1) {
-        animationFrame = requestAnimationFrame(animate);
-      }
-    };
-    
-    animationFrame = requestAnimationFrame(animate);
-    
-    return () => cancelAnimationFrame(animationFrame);
-  }, [end, duration, isVisible]);
-  
-  return <span ref={counterRef}>{isVisible ? count : 0}</span>;
+const RevealWord = ({ children, progress, range }) => {
+  const opacity = useTransform(progress, range, [0.16, 1]);
+  return <motion.span style={{ opacity }}>{children}</motion.span>;
 };
 
-const StatCardComponent = ({ children, delay, ...props }) => {
-  const [isLoaded, setIsLoaded] = useState(false);
-  
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoaded(true);
-    }, delay + 500);
-    
-    return () => clearTimeout(timer);
-  }, [delay]);
-  
+const ScrollStatement = ({ text }) => {
+  const ref = useRef(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.9', 'end 0.45'] });
+  const words = text.split(' ');
+
+  if (reduceMotion) return <Statement ref={ref}>{text}</Statement>;
+
   return (
-    <StatCardStyled 
-      className={!isLoaded ? 'is-loading' : ''}
-      initial={{ opacity: 0, y: 10 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: delay / 1000 }}
-      viewport={{ once: true }}
-      {...props}
-    >
-      {children}
-    </StatCardStyled>
+    <Statement ref={ref} aria-label={text}>
+      {words.map((word, i) => (
+        <React.Fragment key={`${word}-${i}`}>
+          <RevealWord progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
+            {word}
+          </RevealWord>
+          {i < words.length - 1 && ' '}
+        </React.Fragment>
+      ))}
+    </Statement>
   );
 };
+
+/* ---------- Historia + misión ---------- */
+const Columns = styled.div`
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-8);
+  align-items: start;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    gap: var(--space-7);
+  }
+`;
+
+const Story = styled(motion.div)`
+  display: grid;
+  gap: var(--space-5);
+  max-width: var(--measure);
+
+  p {
+    font-size: var(--text-md);
+    line-height: var(--leading-body);
+    color: var(--text-body);
+  }
+`;
+
+/* Tarjeta de misión: esquina superior cortada a 45°, como el logo */
+const Mission = styled(motion.aside)`
+  padding: var(--space-7) var(--space-6);
+  background: var(--brand-blue);
+  color: var(--brand-white);
+  clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 0 100%);
+
+  h3 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-3);
+  }
+
+  p {
+    font-size: var(--text-md);
+    line-height: var(--leading-body);
+    color: var(--text-on-inverse-muted);
+  }
+
+  .divider {
+    height: 1px;
+    margin: var(--space-6) 0;
+    background: var(--line-inverse);
+  }
+`;
+
+const MissionAccent = styled(motion.span)`
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-bottom: var(--space-5);
+  background: var(--brand-orange);
+  transform-origin: left center;
+`;
+
+/* ---------- Cifras ---------- */
+const Stats = styled.dl`
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: var(--space-9);
+  border-top: 1px solid var(--line);
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+`;
+
+const Stat = styled(motion.div)`
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6) var(--space-5) 0 0;
+
+  /* Línea naranja que se dibuja sobre el borde al entrar en pantalla */
+  &::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--brand-orange);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 900ms var(--ease-out);
+    transition-delay: var(--line-delay, 0ms);
+  }
+
+  &[data-inview='true']::before {
+    transform: scaleX(1);
+  }
+
+  dt {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  dt svg {
+    color: var(--brand-orange);
+  }
+
+  dd {
+    order: -1;
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--brand-blue);
+    margin-bottom: var(--space-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 900px) {
+    padding-bottom: var(--space-6);
+  }
+`;
+
+const CountUp = ({ from = 0, to, suffix, start }) => {
+  const reduceMotion = useReducedMotion();
+  const [value, setValue] = useState(reduceMotion ? to : from);
+
+  useEffect(() => {
+    if (!start || reduceMotion) return undefined;
+    const controls = animate(from, to, {
+      duration: 1.8,
+      ease: EASE_OUT,
+      onUpdate: (v) => setValue(Math.round(v)),
+    });
+    return () => controls.stop();
+  }, [start, from, to, reduceMotion]);
+
+  return (
+    <>
+      {value}
+      {suffix}
+    </>
+  );
+};
+
+/* Cifras verificables, tomadas del catálogo (sin inventar volúmenes) */
+const STATS = [
+  { icon: FaCalendarCheck, from: 2000, value: 2017, suffix: '', label: 'about.stats.since' },
+  { icon: FaBoxesStacked, value: 5, suffix: '', label: 'about.stats.lines' },
+  { icon: FaUserGear, value: 4, suffix: '', label: 'about.stats.disciplines' },
+  { icon: FaBuilding, value: 3, suffix: '', label: 'about.stats.sectors' },
+];
+
+const reveal = {
+  hidden: { opacity: 0, y: 24 },
+  shown: (delay = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, ease: EASE_OUT, delay },
+  }),
+};
+
+const VIEWPORT = { once: true, margin: '0px 0px -10% 0px' };
 
 const About = () => {
   const { t } = useTranslation();
-  
-  const statCards = [
-    { 
-      icon: faClock,
-      number: 15, 
-      symbol: '+', 
-      label: 'about.stats.yearsExperience', 
-      delay: 500 
-    },
-    { 
-      icon: faBuilding,
-      number: 200, 
-      symbol: '+', 
-      label: 'about.stats.projectsCompleted', 
-      delay: 650 
-    },
-    { 
-      icon: faUsers,
-      number: 50, 
-      symbol: '+', 
-      label: 'about.stats.clientsServed', 
-      delay: 800 
-    },
-    { 
-      icon: faThumbsUp,
-      number: 98, 
-      symbol: '%', 
-      label: 'about.stats.satisfactionRate', 
-      delay: 950 
-    }
-  ];
-  
+  const statsRef = useRef(null);
+  const statsInView = useInView(statsRef, { once: true, margin: '0px 0px -15% 0px' });
+  const story = t('about.description').split(/\s*<br\s*\/?>\s*/i);
+
   return (
-    <AboutSection id="about-section">
-      <AboutContainer>
-        <AboutCard 
-          accentColor="var(--color-accent)"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true, margin: "-50px" }}
-        >
-          <LogoContainer>
-            <img src={logoB} alt="Logo B" className="logo-b" />
-            <img src={logoT} alt="Logo T" className="logo-t" />
-          </LogoContainer>
-          
-          <AboutDescription
-            dangerouslySetInnerHTML={{ __html: t('about.description') }}
-          />
-        </AboutCard>
-        
-        <MissionCard 
-          accentColor="var(--color-primary)"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          viewport={{ once: true, margin: "-50px" }}
-        >
-          <MissionContent>
-            <MissionTitle>{t('about.missionTitle')}</MissionTitle>
-            <MissionText>{t('about.mission')}</MissionText>
-          </MissionContent>
-        </MissionCard>
-        
-        <StatsCard 
-          accentColor="var(--color-accent-secondary, #ffa500)"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          viewport={{ once: true, margin: "-50px" }}
-        >
-          <StatsContainer>
-            {statCards.map((card, index) => (
-              <StatCardComponent key={index} delay={card.delay}>
-                <StatIcon>
-                  <FontAwesomeIcon icon={card.icon} />
-                </StatIcon>
-                <StatNumber>
-                  <Counter end={card.number} /><StatSymbol>{card.symbol}</StatSymbol>
-                </StatNumber>
-                <StatLabel>{t(card.label)}</StatLabel>
-              </StatCardComponent>
+    <Section id="about">
+      <Inner>
+        <Heading variants={reveal} initial="hidden" whileInView="shown" viewport={VIEWPORT}>
+          {t('about.title')}
+        </Heading>
+
+        <ScrollStatement text={t('about.statement')} />
+
+        <Columns>
+          <Story variants={reveal} initial="hidden" whileInView="shown" viewport={VIEWPORT}>
+            {story.map((paragraph) => (
+              <p key={paragraph.slice(0, 24)}>{paragraph}</p>
             ))}
-          </StatsContainer>
-        </StatsCard>
-      </AboutContainer>
-    </AboutSection>
+          </Story>
+
+          <Mission
+            variants={reveal}
+            initial="hidden"
+            whileInView="shown"
+            custom={0.12}
+            viewport={VIEWPORT}
+          >
+            <MissionAccent
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.35 }}
+            />
+            <h3>{t('about.missionTitle')}</h3>
+            <p>{t('about.mission')}</p>
+            <div className="divider" aria-hidden="true" />
+            <h3>{t('about.visionTitle')}</h3>
+            <p>{t('about.vision')}</p>
+          </Mission>
+        </Columns>
+
+        <Stats ref={statsRef}>
+          {STATS.map(({ icon, from, value, suffix, label }, i) => (
+            <Stat
+              key={label}
+              data-inview={statsInView}
+              style={{ '--line-delay': `${i * 120}ms` }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={statsInView ? { opacity: 1, y: 0 } : undefined}
+              transition={{ duration: 0.6, ease: EASE_OUT, delay: i * 0.08 }}
+            >
+              <dt>
+                {React.createElement(icon, { 'aria-hidden': true })}
+                {t(label)}
+              </dt>
+              <dd>
+                <CountUp from={from} to={value} suffix={suffix} start={statsInView} />
+              </dd>
+            </Stat>
+          ))}
+        </Stats>
+      </Inner>
+    </Section>
   );
 };
 
-export default About; 
+export default About;

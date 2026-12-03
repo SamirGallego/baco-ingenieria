@@ -3,69 +3,225 @@
     "home": "Home",
     "aboutUs": "About Us",
     "services": "Services",
-    "contact": "Contact"
+    "gallery": "Projects",
+    "process": "How we work",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "navLabel": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "switchTo": "Switch to Spanish",
+    "callUs": "Call us"
   },
   "hero": {
-    "title": "Comprehensive Water Treatment Solutions",
-    "subtitle": "Experts in irrigation systems, water heaters, and pool equipment",
-    "cta": "Contact Us"
+    "eyebrow": "Hydraulic and thermal engineering",
+    "title": "Engineering solutions for water",
+    "subtitle": "Pumping, water treatment, pools and spas, domestic hot water and irrigation for residential, commercial and industrial projects.",
+    "cta": "Request advice",
+    "secondaryCta": "Our services",
+    "slidesLabel": "Cover images",
+    "slide": "Image {{n}} of {{total}}"
+  },
+  "pillars": {
+    "label": "What we do",
+    "supply": {
+      "title": "Equipment and supplies",
+      "text": "Equipment, fittings, chemicals and materials for pumping, pools, water treatment, irrigation and hot water."
+    },
+    "service": {
+      "title": "Technical service",
+      "text": "Technical advice, installation and commissioning for every piece of equipment and supply we offer."
+    },
+    "projects": {
+      "title": "Engineering projects",
+      "text": "We design, optimize and build complete systems and stay with you from start to finish."
+    }
   },
   "about": {
     "title": "BACO Engineering",
-    "description": "BACO INGENIERÍA S.A.S is the result of years of experience, teamwork, and the dedication of outstanding professionals who have left their mark on the industry. Since 2017, our leadership has been driving various projects, laying the foundation for an engineering company committed to innovation and excellence. <br> In 2023, we officially launched operations to provide technical and technological solutions in pumping systems, water treatment, pools and spas, sanitary hot water, and irrigation. We specialize in serving the residential, commercial, and industrial sectors, ensuring efficiency, quality, and a sustainable approach in every project.",
-    "missionTitle": "Our Mission",
-    "mission": "Our mission is to be a benchmark in hydraulic and thermal engineering, delivering advanced solutions that optimize water usage and contribute to sustainable development.",
-    "values": "Innovation, Quality, and Commitment",
+    "description": "BACO INGENIERÍA S.A.S is the result of years of work, of processes with different teams, and of great professionals and collaborators who contributed to starting this project. Since 2017 the company's leadership has been developing projects that built the foundations of an engineering company recognized for its contribution to the technical and technological challenges of water hydraulics and thermal systems. <br> In 2023 we officially started operations to deliver engineering solutions in pumping, water treatment, pools and spas, domestic hot water and irrigation, serving residential, commercial and industrial clients.",
+    "missionTitle": "Mission",
+    "mission": "To design, plan and execute engineering projects that stand out for reliability, responsibility, efficiency, trust and technology in the management of water resources.",
+    "visionTitle": "Vision",
+    "vision": "To become a leading engineering company within the next 5 years, recognized for good practices, quality and effectiveness, and to be the answer for clients seeking quality, technology and efficiency in the use of resources.",
     "stats": {
-      "yearsExperience": "Years of Experience",
-      "projectsCompleted": "Projects Completed",
-      "clientsServed": "Satisfied Clients",
-      "satisfactionRate": "Satisfaction Rate"
-    }
+      "since": "Delivering projects since",
+      "lines": "Supply lines",
+      "disciplines": "Engineering disciplines",
+      "sectors": "Sectors served"
+    },
+    "statement": "We solve the technical challenges of water hydraulics and thermal systems in residential, commercial and industrial projects."
   },
   "services": {
-    "title": "Our Services",
+    "title": "Our services",
+    "pumpingSystems": {
+      "title": "Pumping and transfer",
+      "description": "Pumping of drinking water, hot water, sewage and industrial water, with multiple equipment options for homes, businesses and industry."
+    },
     "treatmentPlants": {
-      "title": "Treatment Plants",
-      "description": "Design, installation, and maintenance of waste and potable water treatment plants."
-    },
-    "irrigationSystems": {
-      "title": "Irrigation Systems",
-      "description": "Efficient solutions for garden, crop, and green area irrigation."
-    },
-    "waterHeaters": {
-      "title": "Water Heaters",
-      "description": "Installation and maintenance of efficient heaters for homes and businesses."
+      "title": "Water treatment",
+      "description": "Filtration, dosing, filter media, meters, valves, tanks and disinfection. Pumps, aerators and measurement and control tools."
     },
     "poolEquipment": {
-      "title": "Pool Equipment",
-      "description": "Everything needed to keep your pool in optimal condition."
+      "title": "Pools and spas",
+      "description": "Construction, maintenance, chemicals, pumping, heating, disinfection, lighting and decoration for residential and commercial pools and spas."
+    },
+    "waterHeaters": {
+      "title": "Domestic hot water",
+      "description": "Generation, storage, safety and control of centralized hot water systems for homes, businesses and industry."
+    },
+    "irrigationSystems": {
+      "title": "Irrigation",
+      "description": "Controllers, valves, irrigation lines, regulation, filtration, and irrigation and fertigation heads."
+    },
+    "noPhoto": "Service photo coming soon",
+    "intro": "We design, install and maintain water systems end to end, with high-efficiency equipment and technical support."
+  },
+  "process": {
+    "label": "How we work",
+    "title": "From assessment to a running system",
+    "lead": "One team stays with your project at every stage, so nothing gets lost between design and construction.",
+    "steps": {
+      "advice": {
+        "title": "Technical advice",
+        "text": "We listen to your needs, review site conditions and define the project scope."
+      },
+      "design": {
+        "title": "Design and planning",
+        "text": "We size the solution and select the most efficient equipment for each application."
+      },
+      "build": {
+        "title": "Supply and installation",
+        "text": "We supply equipment and materials, and our team handles installation and construction."
+      },
+      "startup": {
+        "title": "Commissioning",
+        "text": "We adjust, test and hand over the system running, with follow-up support."
+      }
+    }
+  },
+  "team": {
+    "label": "Our team",
+    "title": "Multidisciplinary engineering",
+    "lead": "We love engineering. Our team brings together people from several fields to find the best answer to every water challenge.",
+    "sectorsTitle": "Sectors we serve",
+    "sectors": {
+      "residential": "Residential",
+      "commercial": "Commercial",
+      "industrial": "Industrial"
+    },
+    "disciplines": {
+      "mechanical": {
+        "title": "Mechanical",
+        "text": "Hydraulics and thermal: pumping, networks and hot water plants."
+      },
+      "chemical": {
+        "title": "Chemical",
+        "text": "Treatment, dosing and water quality for processes, pools and consumption."
+      },
+      "civil": {
+        "title": "Civil",
+        "text": "Works, tanks, structures and construction of pools and plants."
+      },
+      "automation": {
+        "title": "Control and automation",
+        "text": "Panels, controllers and metering so systems run on their own."
+      }
     }
   },
   "callToAction": {
-    "title": "Download our complete catalog",
-    "description": "Discover all our engineering products and services in a single document. Download our complete catalog now and explore the solutions we can offer for your project.",
-    "button": "Download Catalog"
+    "title": "Download our catalog",
+    "description": "All our supply lines, technical service and engineering projects in a single document.",
+    "button": "Download catalog",
+    "meta": "PDF, 2 MB (Spanish)"
+  },
+  "faq": {
+    "label": "Frequently asked questions",
+    "title": "Your questions, answered",
+    "asideTitle": "Have another question?",
+    "asideText": "Message us on WhatsApp or give us a call and we'll point you in the right direction.",
+    "asideButton": "Message on WhatsApp",
+    "items": [
+      {
+        "q": "Do you only sell equipment, or do you install it too?",
+        "a": "Both. We supply equipment and materials, and our technical team provides advice, installation and commissioning for everything we offer."
+      },
+      {
+        "q": "Do you work on residential projects or only industrial ones?",
+        "a": "We serve all three sectors: residential, commercial and industrial. From a home pumping unit to treatment plants and central hot water systems."
+      },
+      {
+        "q": "What kind of engineering projects do you develop?",
+        "a": "Treatment plants, irrigation and fertigation heads, pools and spas, central hot water systems and pumping systems. We design, optimize and build them."
+      },
+      {
+        "q": "Can I buy only supplies, like chemicals or spare parts?",
+        "a": "Yes. We carry supplies for pools, water treatment, irrigation and hot water, such as chemicals, filter media, valves and fittings."
+      },
+      {
+        "q": "How do I request a quote?",
+        "a": "Message us on WhatsApp, call us or send the contact form describing what you need. We'll reply with a technical proposal."
+      }
+    ]
   },
   "contact": {
-    "title": "Contact Us",
+    "title": "Let's talk about your project",
     "name": "Name",
     "email": "Email",
     "phone": "Phone",
     "message": "Message",
     "subject": "Subject",
-    "send": "Send",
-    "address": "Address",
-    "phoneNumber": "Phone Number",
-    "emailAddress": "Email Address"
+    "send": "Send message",
+    "phoneNumber": "Phone and WhatsApp",
+    "emailAddress": "Email",
+    "social": "Social media",
+    "lead": "Tell us what you need and we will reply with a technical proposal. You can also call or email us directly.",
+    "sent": "We opened your email app with the message ready. If it didn't open, write to {{email}}.",
+    "mailBody": "Name: {{name}}\nEmail: {{email}}\nPhone: {{phone}}\n\n{{message}}"
   },
   "footer": {
-    "rights": "© 2023 BACO Engineering. All rights reserved.",
+    "rights": "© {{year}} BACO Ingeniería S.A.S. All rights reserved.",
     "privacy": "Privacy Policy",
-    "terms": "Terms and Conditions"
+    "terms": "Terms and Conditions",
+    "tagline": "Engineering solutions for pumping, water treatment, pools and spas, domestic hot water and irrigation.",
+    "quickLinks": "Quick links",
+    "hours": "Monday to Friday, 9:00 to 18:00",
+    "legal": "Legal information",
+    "toTop": "Back to top",
+    "catalog": "Catalog (PDF)"
   },
   "common": {
     "readMore": "Read More",
     "readLess": "Read Less"
+  },
+  "whatsapp": {
+    "label": "Message us on WhatsApp",
+    "bubble": "Let's talk",
+    "message": "Hi, I am interested in your engineering services. Could you give me more information?"
+  },
+  "projects": {
+    "open": "See projects",
+    "subtitle_one": "{{count}} project",
+    "subtitle_other": "{{count}} projects",
+    "close": "Close gallery",
+    "prev": "Previous project",
+    "next": "Next project",
+    "goTo": "Show photo {{n}}"
+  },
+  "gallery": {
+    "label": "Project gallery",
+    "title": "Work that speaks for us",
+    "lead": "Browse real projects from each service line: from the pump room to the finished pool.",
+    "tabsLabel": "Choose service line",
+    "select": "Show photo {{n}}: {{caption}}",
+    "expand": "Enlarge photo: {{caption}}",
+    "viewAll_one": "View gallery ({{count}})",
+    "viewAll_other": "View gallery ({{count}})",
+    "pause": "Pause slideshow",
+    "play": "Resume slideshow",
+    "prev": "Previous photo",
+    "next": "Next photo",
+    "pending": "Photo pending"
   }
-} 
+}

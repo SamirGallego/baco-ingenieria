@@ -3,69 +3,225 @@
     "home": "Inicio",
     "aboutUs": "Nosotros",
     "services": "Servicios",
-    "contact": "Contacto"
+    "gallery": "Proyectos",
+    "process": "Cómo trabajamos",
+    "faq": "Preguntas",
+    "contact": "Contacto",
+    "navLabel": "Navegación principal",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "language": "Idioma",
+    "switchTo": "Cambiar a inglés",
+    "callUs": "Llámanos"
   },
   "hero": {
-    "title": "Soluciones Integrales para Tratamiento de Agua",
-    "subtitle": "Expertos en sistemas de riego, calentadores y equipos para piscinas",
-    "cta": "Contáctanos"
+    "eyebrow": "Ingeniería hidráulica y térmica",
+    "title": "Soluciones de ingeniería para el agua",
+    "subtitle": "Bombeo, tratamiento de agua, piscinas y spa, agua caliente sanitaria y riego para proyectos residenciales, comerciales e industriales.",
+    "cta": "Solicitar asesoría",
+    "secondaryCta": "Ver servicios",
+    "slidesLabel": "Imágenes de portada",
+    "slide": "Imagen {{n}} de {{total}}"
+  },
+  "pillars": {
+    "label": "Lo que hacemos",
+    "supply": {
+      "title": "Suministro de equipos e insumos",
+      "text": "Equipos, accesorios, químicos y materiales para bombeo, piscinas, tratamiento de agua, riego y agua caliente."
+    },
+    "service": {
+      "title": "Servicio técnico",
+      "text": "Asesoría técnica, instalación y puesta a punto de todos los equipos e insumos que ofrecemos."
+    },
+    "projects": {
+      "title": "Proyectos de ingeniería",
+      "text": "Diseñamos, optimizamos y construimos sistemas completos y acompañamos el proceso de principio a fin."
+    }
   },
   "about": {
     "title": "BACO Ingeniería",
-    "description": "BACO INGENIERÍA S.A.S es el resultado de años de experiencia, trabajo en equipo y el esfuerzo de grandes profesionales que han dejado su huella en la industria. Desde 2017, nuestra dirección ha liderado diversos proyectos, construyendo las bases de una empresa de ingeniería comprometida con la innovación y la excelencia. <br> En 2023, iniciamos oficialmente nuestras operaciones con el propósito de ofrecer soluciones técnicas y tecnológicas en las áreas de bombeo, tratamiento de agua, piscinas y spas, agua caliente sanitaria y riego. Nos especializamos en atender las necesidades de los sectores residencial, comercial e industrial, garantizando eficiencia, calidad y un enfoque sostenible en cada proyecto.",
-    "missionTitle": "Nuestra Misión",
-    "mission": "Nuestra misión es ser un referente en ingeniería hidráulica y térmica, aportando soluciones avanzadas que optimicen el uso del agua y contribuyan al desarrollo sostenible.",
-    "values": "Innovación, Calidad y Compromiso",
+    "description": "BACO INGENIERÍA S.A.S es el resultado de años de trabajo, de procesos con diferentes equipos y de grandes profesionales y colaboradores que aportaron su grano de arena para iniciar este proyecto. Desde 2017 la dirección de la empresa viene desarrollando proyectos que construyeron los pilares de una empresa de ingeniería reconocida por su aporte a los retos técnicos y tecnológicos de la térmica y la hidráulica del agua. <br> En 2023 iniciamos operaciones oficialmente para generar soluciones de ingeniería en bombeo, tratamiento de agua, piscinas y spa, agua caliente sanitaria y riego, atendiendo las necesidades de clientes del sector residencial, comercial e industrial.",
+    "missionTitle": "Misión",
+    "mission": "Diseñar, proyectar y ejecutar proyectos de ingeniería donde se destaque la confiabilidad, responsabilidad, eficiencia, confianza y tecnología en el manejo del recurso hídrico.",
+    "visionTitle": "Visión",
+    "vision": "Ser una empresa líder en el sector de ingeniería en los próximos 5 años, que destaque por sus buenas prácticas, calidad y eficacia, y que sea la respuesta para clientes que buscan calidad, tecnología y eficiencia en el aprovechamiento de los recursos.",
     "stats": {
-      "yearsExperience": "Años de Experiencia",
-      "projectsCompleted": "Proyectos Completados",
-      "clientsServed": "Clientes Satisfechos",
-      "satisfactionRate": "Índice de Satisfacción"
-    }
+      "since": "Desarrollando proyectos desde",
+      "lines": "Líneas de suministro",
+      "disciplines": "Áreas de ingeniería",
+      "sectors": "Sectores atendidos"
+    },
+    "statement": "Resolvemos los retos técnicos de la hidráulica y la térmica del agua en proyectos residenciales, comerciales e industriales."
   },
   "services": {
-    "title": "Nuestros Servicios",
+    "title": "Nuestros servicios",
+    "pumpingSystems": {
+      "title": "Bombeo y trasiego",
+      "description": "Bombeo de agua potable, agua caliente, aguas negras e industriales, con múltiples opciones de equipos y aplicaciones para residencias, comercios e industrias."
+    },
     "treatmentPlants": {
-      "title": "Plantas de Tratamiento",
-      "description": "Diseño, instalación y mantenimiento de plantas para tratamiento de agua residual y potable."
-    },
-    "irrigationSystems": {
-      "title": "Sistemas de Riego",
-      "description": "Soluciones eficientes para riego de jardines, cultivos y áreas verdes."
-    },
-    "waterHeaters": {
-      "title": "Calentadores de Agua",
-      "description": "Instalación y mantenimiento de calentadores eficientes para hogares y negocios."
+      "title": "Tratamiento de agua",
+      "description": "Filtración, dosificación, lechos filtrantes, medidores, válvulas, tanques y desinfección. Equipos de bombeo, aireadores y herramientas de medición y control."
     },
     "poolEquipment": {
-      "title": "Equipos para Piscina",
-      "description": "Todo lo necesario para mantener su piscina en óptimas condiciones."
+      "title": "Piscinas y spa",
+      "description": "Construcción, mantenimiento, químicos, bombeo, climatización, desinfección, iluminación y decoración para piscinas y spa residenciales y comerciales."
+    },
+    "waterHeaters": {
+      "title": "Agua caliente sanitaria",
+      "description": "Generación, almacenamiento, seguridad y control de sistemas centralizados de agua caliente para residencias, comercios e industria."
+    },
+    "irrigationSystems": {
+      "title": "Riego",
+      "description": "Controladores, válvulas, líneas de riego, regulación, filtración y cabezales de riego y fertirriego."
+    },
+    "noPhoto": "Foto del servicio próximamente",
+    "intro": "Diseñamos, instalamos y mantenemos sistemas de agua de principio a fin, con equipos de alta eficiencia y acompañamiento técnico."
+  },
+  "process": {
+    "label": "Cómo trabajamos",
+    "title": "Del diagnóstico al sistema funcionando",
+    "lead": "Un solo equipo acompaña tu proyecto en cada etapa, así nada se pierde entre el diseño y la obra.",
+    "steps": {
+      "advice": {
+        "title": "Asesoría técnica",
+        "text": "Escuchamos la necesidad, revisamos las condiciones del sitio y definimos el alcance del proyecto."
+      },
+      "design": {
+        "title": "Diseño y proyección",
+        "text": "Dimensionamos la solución y seleccionamos los equipos más eficientes para cada aplicación."
+      },
+      "build": {
+        "title": "Suministro e instalación",
+        "text": "Suministramos equipos e insumos y nuestro equipo realiza la instalación y la construcción."
+      },
+      "startup": {
+        "title": "Puesta a punto",
+        "text": "Ajustamos, probamos y entregamos el sistema operando, con acompañamiento posterior."
+      }
+    }
+  },
+  "team": {
+    "label": "Nuestro equipo",
+    "title": "Ingeniería multidisciplinaria",
+    "lead": "Nos apasiona la ingeniería. Nuestro equipo reúne colaboradores de varias áreas para dar la mejor solución a cada reto del agua.",
+    "sectorsTitle": "Atendemos los sectores",
+    "sectors": {
+      "residential": "Residencial",
+      "commercial": "Comercial",
+      "industrial": "Industrial"
+    },
+    "disciplines": {
+      "mechanical": {
+        "title": "Mecánica",
+        "text": "Hidráulica y térmica: bombeo, redes y centrales de agua caliente."
+      },
+      "chemical": {
+        "title": "Química",
+        "text": "Tratamiento, dosificación y calidad del agua de procesos, piscinas y consumo."
+      },
+      "civil": {
+        "title": "Civil",
+        "text": "Obras, tanques, estructuras y construcción de piscinas y plantas."
+      },
+      "automation": {
+        "title": "Control y automatización",
+        "text": "Tableros, controladores y medición para que los sistemas operen solos."
+      }
     }
   },
   "callToAction": {
-    "title": "Descarga nuestro catálogo completo",
-    "description": "Conoce todos nuestros productos y servicios de ingeniería en un solo documento. Descarga ahora nuestro catálogo completo y descubre las soluciones que podemos ofrecer para tu proyecto.",
-    "button": "Descargar Catálogo"
+    "title": "Descarga nuestro catálogo",
+    "description": "Todas nuestras líneas de suministro, servicio técnico y proyectos de ingeniería en un solo documento.",
+    "button": "Descargar catálogo",
+    "meta": "PDF, 2 MB"
+  },
+  "faq": {
+    "label": "Preguntas frecuentes",
+    "title": "Resolvemos tus dudas",
+    "asideTitle": "¿Tienes otra pregunta?",
+    "asideText": "Escríbenos por WhatsApp o llámanos y te orientamos sin compromiso.",
+    "asideButton": "Escribir por WhatsApp",
+    "items": [
+      {
+        "q": "¿Solo venden equipos o también los instalan?",
+        "a": "Ambas cosas. Suministramos equipos e insumos y nuestro equipo técnico presta asesoría, instalación y puesta a punto de todo lo que ofrecemos."
+      },
+      {
+        "q": "¿Atienden proyectos residenciales o solo industriales?",
+        "a": "Atendemos los tres sectores: residencial, comercial e industrial. Desde el equipo de bombeo de una casa hasta plantas de tratamiento y centrales de agua caliente."
+      },
+      {
+        "q": "¿Qué tipo de proyectos de ingeniería desarrollan?",
+        "a": "Plantas de tratamiento, cabezales de riego y fertirriego, piscinas y spa, centrales de agua caliente y sistemas de bombeo. Los diseñamos, optimizamos y construimos."
+      },
+      {
+        "q": "¿Puedo comprar solo insumos, como químicos o repuestos?",
+        "a": "Sí. Manejamos insumos para piscinas, tratamiento de agua, riego y agua caliente, como químicos, lechos filtrantes, válvulas y accesorios."
+      },
+      {
+        "q": "¿Cómo solicito una cotización?",
+        "a": "Escríbenos por WhatsApp, llámanos o envíanos el formulario de contacto con una descripción de lo que necesitas. Te respondemos con una propuesta técnica."
+      }
+    ]
   },
   "contact": {
-    "title": "Contáctanos",
+    "title": "Hablemos de tu proyecto",
     "name": "Nombre",
     "email": "Correo electrónico",
     "phone": "Teléfono",
     "message": "Mensaje",
     "subject": "Asunto",
-    "send": "Enviar",
-    "address": "Dirección",
-    "phoneNumber": "Teléfono",
-    "emailAddress": "Correo Electrónico"
+    "send": "Enviar mensaje",
+    "phoneNumber": "Teléfono y WhatsApp",
+    "emailAddress": "Correo electrónico",
+    "social": "Redes sociales",
+    "lead": "Cuéntanos qué necesitas y te respondemos con una propuesta técnica. También puedes llamarnos o escribirnos directamente.",
+    "sent": "Abrimos tu correo con el mensaje listo. Si no se abrió, escríbenos a {{email}}.",
+    "mailBody": "Nombre: {{name}}\nCorreo: {{email}}\nTeléfono: {{phone}}\n\n{{message}}"
   },
   "footer": {
-    "rights": "© 2023 BACO Ingeniería. Todos los derechos reservados.",
+    "rights": "© {{year}} BACO Ingeniería S.A.S. Todos los derechos reservados.",
     "privacy": "Política de Privacidad",
-    "terms": "Términos y Condiciones"
+    "terms": "Términos y Condiciones",
+    "tagline": "Soluciones de ingeniería en bombeo, tratamiento de agua, piscinas y spa, agua caliente sanitaria y riego.",
+    "quickLinks": "Enlaces rápidos",
+    "hours": "Lunes a viernes, 9:00 a 18:00",
+    "legal": "Información legal",
+    "toTop": "Volver arriba",
+    "catalog": "Catálogo (PDF)"
   },
   "common": {
     "readMore": "Ver Más",
     "readLess": "Ver Menos"
+  },
+  "whatsapp": {
+    "label": "Escríbenos por WhatsApp",
+    "bubble": "¿Hablamos?",
+    "message": "Hola, estoy interesado en sus servicios de ingeniería. ¿Podría darme más información?"
+  },
+  "projects": {
+    "open": "Ver proyectos",
+    "subtitle_one": "{{count}} proyecto",
+    "subtitle_other": "{{count}} proyectos",
+    "close": "Cerrar galería",
+    "prev": "Proyecto anterior",
+    "next": "Siguiente proyecto",
+    "goTo": "Ver foto {{n}}"
+  },
+  "gallery": {
+    "label": "Galería de proyectos",
+    "title": "Obras que hablan por nosotros",
+    "lead": "Recorre trabajos reales de cada línea de servicio: del cuarto de bombas a la piscina terminada.",
+    "tabsLabel": "Elegir línea de servicio",
+    "select": "Ver foto {{n}}: {{caption}}",
+    "expand": "Ampliar foto: {{caption}}",
+    "viewAll_one": "Ver galería ({{count}})",
+    "viewAll_other": "Ver galería ({{count}})",
+    "pause": "Pausar presentación",
+    "play": "Reanudar presentación",
+    "prev": "Foto anterior",
+    "next": "Foto siguiente",
+    "pending": "Foto pendiente"
   }
-} 
+}

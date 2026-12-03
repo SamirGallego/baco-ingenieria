@@ -2,304 +2,322 @@ import React, { useState } from 'react';
 import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
+import { FaPhone, FaEnvelope, FaInstagram, FaFacebookF, FaHashtag } from 'react-icons/fa6';
+import Button from './ui/Button';
+import company from '../data/company';
 
-const ContactSection = styled.section`
-  padding: 20px 5% 120px;
-  background-color: var(--color-light);
+const SOCIAL_ICONS = { instagram: FaInstagram, facebook: FaFacebookF };
+
+const EASE_OUT = [0.23, 1, 0.32, 1];
+const VIEWPORT = { once: true, margin: '0px 0px -10% 0px' };
+
+const Section = styled.section`
+  padding: var(--section-y) 0;
+  background: var(--brand-white);
 `;
 
-const Container = styled.div`
-  max-width: 1200px;
+const Inner = styled.div`
+  max-width: var(--container);
   margin: 0 auto;
-`;
-
-const SectionTitle = styled(motion.h2)`
-  font-size: 2.5rem;
-  margin-bottom: 3rem;
-  color: var(--color-primary);
-  text-align: center;
-  position: relative;
-  
-  &:after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    bottom: -15px;
-    width: 80px;
-    height: 4px;
-    background-color: var(--color-accent);
-  }
-`;
-
-const ContactContainer = styled.div`
+  padding: 0 var(--gutter);
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  
-  @media (max-width: 992px) {
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(2.5rem, 1rem + 5vw, 6rem);
+
+  @media (max-width: 920px) {
     grid-template-columns: 1fr;
   }
 `;
 
-const ContactForm = styled(motion.form)`
-  background-color: white;
-  padding: 3rem;
-  border-radius: 10px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-`;
-
-const FormGroup = styled.div`
-  margin-bottom: 1.5rem;
-`;
-
-const FormLabel = styled.label`
-  display: block;
-  margin-bottom: 0.5rem;
-  font-weight: 500;
-  color: var(--color-primary);
-`;
-
-const FormInput = styled.input`
-  width: 100%;
-  padding: 0.8rem 1rem;
-  border: 1px solid #e0e0e0;
-  border-radius: 5px;
-  font-family: inherit;
-  transition: border-color var(--transition-fast);
-  
-  &:focus {
-    outline: none;
-    border-color: var(--color-primary);
-  }
-`;
-
-const FormTextarea = styled.textarea`
-  width: 100%;
-  padding: 0.8rem 1rem;
-  border: 1px solid #e0e0e0;
-  border-radius: 5px;
-  font-family: inherit;
-  height: 150px;
-  resize: vertical;
-  transition: border-color var(--transition-fast);
-  
-  &:focus {
-    outline: none;
-    border-color: var(--color-primary);
-  }
-`;
-
-const SubmitButton = styled(motion.button)`
-  background-color: var(--color-primary);
-  color: var(--color-light);
-  padding: 0.8rem 2rem;
-  border-radius: 30px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all var(--transition-medium);
-  border: none;
-  
-  &:hover {
-    background-color: var(--color-accent);
-    transform: translateY(-3px);
-  }
-`;
-
-const ContactInfo = styled(motion.div)`
+/* ---------- Columna de datos ---------- */
+const Info = styled(motion.div)`
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  gap: var(--space-7);
 `;
 
-const ContactInfoItem = styled.div`
-  margin-bottom: 2rem;
-  
-  h3 {
-    font-size: 1.3rem;
-    color: var(--color-primary);
-    margin-bottom: 1rem;
-  }
-  
-  p {
-    color: #666;
-    font-size: 1.1rem;
-    display: flex;
+const Title = styled.h2`
+  font-size: var(--text-4xl);
+  color: var(--brand-blue);
+  margin-bottom: var(--space-4);
+`;
+
+const Lead = styled.p`
+  max-width: 28rem;
+  font-size: var(--text-md);
+  color: var(--text-muted);
+`;
+
+const Channels = styled.dl`
+  display: grid;
+  gap: var(--space-5);
+`;
+
+const Channel = styled.div`
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: var(--space-4);
+  align-items: start;
+
+  dt {
+    display: inline-flex;
     align-items: center;
-    
-    i {
-      margin-right: 10px;
-      color: var(--color-accent);
-      font-size: 1.5rem;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    font-size: 1.1rem;
+    color: var(--brand-white);
+    background: var(--brand-blue);
+    clip-path: polygon(11px 0, 100% 0, 100% 100%, 0 100%, 0 11px);
+  }
+
+  dd {
+    display: grid;
+    gap: var(--space-1);
+    padding-top: var(--space-1);
+  }
+
+  .label {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+`;
+
+/* Enlaces con subrayado naranja que se dibuja al pasar el ratón */
+const ContactLink = styled.a`
+  justify-self: start;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--brand-blue);
+  background: linear-gradient(var(--brand-orange), var(--brand-orange)) 0 100% / 0% 2px no-repeat;
+  transition: background-size var(--dur-slow) var(--ease-out);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-size: 100% 2px;
     }
   }
 `;
 
-const MapContainer = styled.div`
-  height: 300px;
-  margin-top: 2rem;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-  
-  iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
+const SocialRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+`;
+
+const Status = styled.p`
+  grid-column: 1 / -1;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--brand-blue);
+  background: var(--blue-100);
+  border-left: 3px solid var(--brand-orange);
+`;
+
+/* ---------- Formulario ---------- */
+const Form = styled(motion.form)`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5) var(--space-5);
+  align-content: start;
+  align-self: start;
+  padding: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-md);
+  clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 0 100%);
+
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
   }
 `;
 
+const Field = styled.div`
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  grid-column: ${({ $full }) => ($full ? '1 / -1' : 'auto')};
+
+  label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--brand-blue);
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: var(--space-3) 0;
+    font-size: var(--text-md);
+    color: var(--text-body);
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    outline: none;
+  }
+
+  textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  /* Línea de foco: se dibuja de izquierda a derecha */
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--brand-orange);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--dur-slow) var(--ease-out);
+  }
+
+  &:focus-within::after {
+    transform: scaleX(1);
+  }
+
+  &:focus-within label {
+    color: var(--orange-600);
+  }
+`;
+
+const FormFooter = styled.div`
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-start;
+  margin-top: var(--space-2);
+`;
+
+const EMPTY = { name: '', email: '', phone: '', subject: '', message: '' };
+
 const Contact = () => {
   const { t } = useTranslation();
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    subject: '',
-    message: ''
-  });
-  
+  const [formData, setFormData] = useState(EMPTY);
+  const [sent, setSent] = useState(false);
+
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
-  
+
+  // Sin servidor: abre el correo del visitante con el mensaje ya redactado.
+  // Para envío directo, conectar aquí Formspree, EmailJS o un backend propio.
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Here you would typically handle form submission, e.g. sending an email
-    console.log('Form data submitted:', formData);
-    // Reset form or show a success message
-    alert('¡Gracias por su mensaje! Nos pondremos en contacto pronto.');
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      subject: '',
-      message: ''
+    const body = t('contact.mailBody', {
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone || '-',
+      message: formData.message,
     });
+    window.location.href = `mailto:${company.email}?subject=${encodeURIComponent(
+      formData.subject
+    )}&body=${encodeURIComponent(body)}`;
+    setSent(true);
+    setFormData(EMPTY);
   };
-  
+
   return (
-    <ContactSection id="contact">
-      <Container>
-        <SectionTitle
-          initial={{ opacity: 0, y: 30 }}
+    <Section id="contact">
+      <Inner>
+        <Info
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+          viewport={VIEWPORT}
+          transition={{ duration: 0.7, ease: EASE_OUT }}
         >
-          {t('contact.title')}
-        </SectionTitle>
-        
-        <ContactContainer>
-          <ContactForm
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            onSubmit={handleSubmit}
-          >
-            <FormGroup>
-              <FormLabel>{t('contact.name')}</FormLabel>
-              <FormInput 
-                type="text" 
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                required 
-              />
-            </FormGroup>
-            
-            <FormGroup>
-              <FormLabel>{t('contact.email')}</FormLabel>
-              <FormInput 
-                type="email" 
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                required 
-              />
-            </FormGroup>
-            
-            <FormGroup>
-              <FormLabel>{t('contact.phone')}</FormLabel>
-              <FormInput 
-                type="tel" 
-                name="phone"
-                value={formData.phone}
-                onChange={handleChange}
-              />
-            </FormGroup>
-            
-            <FormGroup>
-              <FormLabel>{t('contact.subject')}</FormLabel>
-              <FormInput 
-                type="text" 
-                name="subject"
-                value={formData.subject}
-                onChange={handleChange}
-                required 
-              />
-            </FormGroup>
-            
-            <FormGroup>
-              <FormLabel>{t('contact.message')}</FormLabel>
-              <FormTextarea 
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                required 
-              />
-            </FormGroup>
-            
-            <SubmitButton
-              type="submit"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
+          <div>
+            <Title>{t('contact.title')}</Title>
+            <Lead>{t('contact.lead')}</Lead>
+          </div>
+
+          <Channels>
+            <Channel>
+              <dt>
+                <FaPhone aria-hidden="true" />
+                <span className="visually-hidden">{t('contact.phoneNumber')}</span>
+              </dt>
+              <dd>
+                <span className="label">{t('contact.phoneNumber')}</span>
+                <ContactLink href={company.phoneHref}>{company.phoneDisplay}</ContactLink>
+              </dd>
+            </Channel>
+
+            <Channel>
+              <dt>
+                <FaEnvelope aria-hidden="true" />
+                <span className="visually-hidden">{t('contact.emailAddress')}</span>
+              </dt>
+              <dd>
+                <span className="label">{t('contact.emailAddress')}</span>
+                <ContactLink href={`mailto:${company.email}`}>{company.email}</ContactLink>
+              </dd>
+            </Channel>
+
+            <Channel>
+              <dt>
+                <FaHashtag aria-hidden="true" />
+                <span className="visually-hidden">{t('contact.social')}</span>
+              </dt>
+              <dd>
+                <span className="label">{t('contact.social')}</span>
+                <SocialRow>
+                  {company.social.map(({ label, network, href }) => (
+                    <ContactLink key={network} href={href} target="_blank" rel="noopener noreferrer">
+                      {React.createElement(SOCIAL_ICONS[network], {
+                        'aria-hidden': true,
+                        style: { display: 'inline', marginRight: 6, verticalAlign: '-2px' },
+                      })}
+                      {label}
+                    </ContactLink>
+                  ))}
+                </SocialRow>
+              </dd>
+            </Channel>
+          </Channels>
+        </Info>
+
+        <Form
+          onSubmit={handleSubmit}
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEWPORT}
+          transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.1 }}
+        >
+          <Field>
+            <label htmlFor="contact-name">{t('contact.name')}</label>
+            <input id="contact-name" type="text" name="name" autoComplete="name" value={formData.name} onChange={handleChange} required />
+          </Field>
+          <Field>
+            <label htmlFor="contact-email">{t('contact.email')}</label>
+            <input id="contact-email" type="email" name="email" autoComplete="email" value={formData.email} onChange={handleChange} required />
+          </Field>
+          <Field>
+            <label htmlFor="contact-phone">{t('contact.phone')}</label>
+            <input id="contact-phone" type="tel" name="phone" autoComplete="tel" value={formData.phone} onChange={handleChange} />
+          </Field>
+          <Field>
+            <label htmlFor="contact-subject">{t('contact.subject')}</label>
+            <input id="contact-subject" type="text" name="subject" value={formData.subject} onChange={handleChange} required />
+          </Field>
+          <Field $full>
+            <label htmlFor="contact-message">{t('contact.message')}</label>
+            <textarea id="contact-message" name="message" value={formData.message} onChange={handleChange} required />
+          </Field>
+          {sent && (
+            <Status role="status">{t('contact.sent', { email: company.email })}</Status>
+          )}
+          <FormFooter>
+            <Button as="button" type="submit" $variant="dark">
               {t('contact.send')}
-            </SubmitButton>
-          </ContactForm>
-          
-          <ContactInfo
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <ContactInfoItem>
-              <h3>{t('contact.address')}</h3>
-              <p><i className="fas fa-map-marker-alt"></i> Av. Principal #123, Ciudad de México, México</p>
-            </ContactInfoItem>
-            
-            <ContactInfoItem>
-              <h3>{t('contact.phoneNumber')}</h3>
-              <p><i className="fas fa-phone-alt"></i> +52 (55) 1234-5678</p>
-              <p><i className="fas fa-mobile-alt"></i> +52 (55) 8765-4321</p>
-            </ContactInfoItem>
-            
-            <ContactInfoItem>
-              <h3>{t('contact.emailAddress')}</h3>
-              <p><i className="fas fa-envelope"></i> info@bacoingenieria.com</p>
-              <p><i className="fas fa-envelope"></i> ventas@bacoingenieria.com</p>
-            </ContactInfoItem>
-            
-            <MapContainer>
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.6610866921894!2d-99.18098708509359!3d19.42702798688526!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1ff35f5bd1563%3A0x6c366f0e2de02ff7!2sEl%20%C3%81ngel%20de%20la%20Independencia!5e0!3m2!1ses!2smx!4v1623423968086!5m2!1ses!2smx"
-                allowFullScreen=""
-                loading="lazy"
-                title="BACO Ingeniería ubicación"
-              ></iframe>
-            </MapContainer>
-          </ContactInfo>
-        </ContactContainer>
-      </Container>
-    </ContactSection>
+            </Button>
+          </FormFooter>
+        </Form>
+      </Inner>
+    </Section>
   );
 };
 
-export default Contact; 
+export default Contact;
